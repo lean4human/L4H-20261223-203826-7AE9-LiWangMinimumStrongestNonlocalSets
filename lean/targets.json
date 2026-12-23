@@ -9,5 +9,34 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-203826-7AE9-LiWangMinimumStrongestNonlocalSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e5ea03129ed250c280c93b7a51304622559371e53c6d01743e2d05e8ad40cb4b",
+      "source": {
+        "revision": "d841b23870d1dfa3c2e3259961e4e184d99f7d86",
+        "path": "README.md",
+        "sha256": "eab6f83e37cef2ec740dcdd90ea7993cab7c972c19712cd1f0264b5cb7126624",
+        "authors": [
+          "Mao-Sheng Li",
+          "Yan-Ling Wang"
+        ],
+        "locator": "§5 pp. 8–9, Conjecture 1(b), clause on p. 9",
+        "prior_credit": "Li and Wang Theorem 4(b) proves the lower bound. Jicun Li, Shi and Zhang, Zhen, Li and Zuo, and Hong-Run Li, Zuo, Shi and Fei proved exact earlier subcases."
+      },
+      "reading": {
+        "en": {
+          "statement": "For all $N\\ge2$ and $d_i\\ge2$, the least strongest-nonlocal orthogonal pure-state set size is $\\max_i(1+\\prod_{j\\ne i}d_j)$.",
+          "title": "Minimum strongest-nonlocal pure-state sets",
+          "value": "Capture the attained cardinality and sharp lower bound on every finite tensor dimension profile."
+        },
+        "zh": {
+          "statement": "对任意 $N\\ge2$ 和 $d_i\\ge2$，具有最强非定域性的正交纯态集的最小大小为 $\\max_i(1+\\prod_{j\\ne i}d_j)$。",
+          "title": "最强非定域纯态集的最小大小",
+          "value": "表达任意有限张量维数组合的最小大小及严格达到。"
+        }
+      }
+    }
+  }
 }
