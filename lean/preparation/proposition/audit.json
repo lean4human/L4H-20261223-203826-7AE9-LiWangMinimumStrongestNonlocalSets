@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n equal to two the maximum complement dimension is the larger local dimension, recovering the bipartite question; for three two-dimensional parties the proposed size is five.",
+      "clause": "s5-11",
+      "conclusion": "The claimed least size equals one plus the maximum product of every dimension except one. This is the paper's total product divided by d_i, since each d_i is positive.",
+      "definitions": "The dependent index type gives the full computational tensor basis. The join function assembles the complementary factor indices; the overlap is the actual matrix element of the arbitrary J operator tensored with identity.",
+      "dependencies": "The ordered off-diagonal pair constraints make the kernel closed under adjoints, and spectral shifting and scaling of a nonscalar Hermitian part yield a physical nontrivial effect. Source Theorem 4(b) proves the lower bound.",
+      "hypotheses": "The source assumes finite multipartite pure orthogonal states; normalization preserves stability. Quantifying both J and its complement covers local measurements on either side of each bipartition.",
+      "nonvacuity": "The set of sizes requires a genuine orthonormal family and the entire simultaneous collection of scalar-kernel tests, so neither an arbitrary cardinality nor a single fixed bipartition suffices.",
+      "quantifiers": "For every n at least two and every d with all d_i at least two, the size ranges over natural numbers and each candidate family is tested for every nonempty proper subset J.",
+      "scope_and_credit": "Li and Wang are the conjecture authors. The cited Li, Shi and Zhang, Zhen, Li and Zuo, and Hong-Run Li, Zuo, Shi and Fei results are exact subcases; Theorems 2 and 4 of the latter cover general triples and quadruples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f64848fd0e632a5fce906fa6547c834394e042a7d936fcfc13985d915bf14142",
+  "repository": "lean4human/L4H-20261223-203826-7AE9-LiWangMinimumStrongestNonlocalSets",
+  "reviewer_operation": "site-review-xmrNRQmt9yaEOyZSwRaGN7Cy1CJa6QmtFMSFkCreu3Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Conjecture 1(b) specifies the minimum attainable size for strongest nonlocality. The target IsLeast tests attainment and universal lower bound over orthonormal families with stable measurements on every nonempty proper subset of parties.",
+  "source_digest": "eab6f83e37cef2ec740dcdd90ea7993cab7c972c19712cd1f0264b5cb7126624",
+  "target_id": "proposition"
+}
