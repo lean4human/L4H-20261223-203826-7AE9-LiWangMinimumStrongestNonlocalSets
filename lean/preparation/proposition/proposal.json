@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$|S|=\\max_i\\{\\widehat d_i+1\\}$",
+      "id": "s5-11",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d841b23870d1dfa3c2e3259961e4e184d99f7d86",
+  "reading": {
+    "en": {
+      "contribution": "Capture the attained cardinality and sharp lower bound on every finite tensor dimension profile.",
+      "credit": "Li and Wang Theorem 4(b) proves the lower bound. Jicun Li, Shi and Zhang, Zhen, Li and Zuo, and Hong-Run Li, Zuo, Shi and Fei proved exact earlier subcases.",
+      "motivation": "Determine the exact minimum cardinality of strongest nonlocal pure state sets for arbitrary local dimensions and party counts.",
+      "statement": "For all $N\\ge2$ and $d_i\\ge2$, the least strongest-nonlocal orthogonal pure-state set size is $\\max_i(1+\\prod_{j\\ne i}d_j)$.",
+      "title": "Minimum strongest-nonlocal pure-state sets"
+    },
+    "zh": {
+      "contribution": "表达任意有限张量维数组合的最小大小及严格达到。",
+      "credit": "原文定理 4(b) 证明下界；Jicun Li、Shi、Zhang，Zhen、Li、Zuo，以及 Hong-Run Li、Zuo、Shi、Fei 证明先前精确子情形。",
+      "motivation": "对任意允许的局部维数和参与方数，确定最强非定域纯态集合的精确最小大小。",
+      "statement": "对任意 $N\\ge2$ 和 $d_i\\ge2$，具有最强非定域性的正交纯态集的最小大小为 $\\max_i(1+\\prod_{j\\ne i}d_j)$。",
+      "title": "最强非定域纯态集的最小大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-203826-7AE9-LiWangMinimumStrongestNonlocalSets",
+  "review_scope": {
+    "boundary_cases": "Includes N=2 and heterogeneous dimension lists with qubits.",
+    "correspondence": {
+      "conclusion": "For all allowed dimensions the attained minimum strongest nonlocal set size is one more than the largest singleton-complement dimension.",
+      "correspondence": "IsLeast asserts attainment at the stated value and comparison with all realizable sizes.",
+      "definitions": "Finite computational tensor coordinates. See the exact source file for the block or Pauli definitions.",
+      "hypotheses": "At least two parties and all local complex dimensions at least two. Strongest nonlocality requires scalar orthogonality-preserving effects on both sides of every bipartition.",
+      "reviewer": "site-review-xmrNRQmt9yaEOyZSwRaGN7Cy1CJa6QmtFMSFkCreu3Y",
+      "scope": "Only the exact §5 locator and its original dimension and cardinality conditions.",
+      "source_statement": "For all allowed dimensions the attained minimum strongest nonlocal set size is one more than the largest singleton-complement dimension."
+    },
+    "dependencies": "Strict target, analytic proof; prior published lower bound and exact triples and quadruples.",
+    "domains": "Finite-dimensional complex Hilbert spaces or exact integers for the three-qubit table.",
+    "nonvacuity": "The proposition specifies the actual states, matrices, or attaining-set cardinality described in the source.",
+    "preparer": "site-publication-d841b23870d1dfa3c2e3259961e4e184d99f7d86",
+    "reviewer": "site-review-xmrNRQmt9yaEOyZSwRaGN7Cy1CJa6QmtFMSFkCreu3Y",
+    "source_sha256": "eab6f83e37cef2ec740dcdd90ea7993cab7c972c19712cd1f0264b5cb7126624",
+    "target_digest": "e5ea03129ed250c280c93b7a51304622559371e53c6d01743e2d05e8ad40cb4b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mao-Sheng Li",
+      "Yan-Ling Wang"
+    ],
+    "locator": "§5 pp. 8–9, Conjecture 1(b), clause on p. 9",
+    "path": "README.md",
+    "prior_credit": "Li and Wang Theorem 4(b) proves the lower bound. Jicun Li, Shi and Zhang, Zhen, Li and Zuo, and Hong-Run Li, Zuo, Shi and Fei proved exact earlier subcases.",
+    "revision": "d841b23870d1dfa3c2e3259961e4e184d99f7d86",
+    "sha256": "eab6f83e37cef2ec740dcdd90ea7993cab7c972c19712cd1f0264b5cb7126624"
+  },
+  "source_digest": "eab6f83e37cef2ec740dcdd90ea7993cab7c972c19712cd1f0264b5cb7126624",
+  "sources": {
+    "README.md": {
+      "sha256": "eab6f83e37cef2ec740dcdd90ea7993cab7c972c19712cd1f0264b5cb7126624"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev LiWangLabel {n : ℕ} (d : Fin n → ℕ) := (i : Fin n) → Fin (d i)\n\ndef LiWangJoin {n : ℕ} {d : Fin n → ℕ} (J : Finset (Fin n))\n    (u : (i : {i : Fin n // i ∈ J}) → Fin (d i))\n    (w : (i : {i : Fin n // i ∉ J}) → Fin (d i)) : LiWangLabel d :=\n  fun i => if h : i ∈ J then u ⟨i, h⟩ else w ⟨i, h⟩\n\nnoncomputable def LiWangOverlap {n : ℕ} {d : Fin n → ℕ} (J : Finset (Fin n))\n    (E : Matrix ((i : {i : Fin n // i ∈ J}) → Fin (d i))\n      ((i : {i : Fin n // i ∈ J}) → Fin (d i)) ℂ) (x y : LiWangLabel d → ℂ) : ℂ := by\n  classical\n  exact ∑ w : (i : {i : Fin n // i ∉ J}) → Fin (d i),\n    ∑ u : (i : {i : Fin n // i ∈ J}) → Fin (d i),\n    ∑ v : (i : {i : Fin n // i ∈ J}) → Fin (d i),\n      star (x (LiWangJoin J u w)) * E u v * y (LiWangJoin J v w)\n\ndef LiWangStable {n k : ℕ} {d : Fin n → ℕ} (J : Finset (Fin n))\n    (ψ : Fin k → LiWangLabel d → ℂ) : Prop := by\n  classical\n  exact ∀ E : Matrix ((i : {i : Fin n // i ∈ J}) → Fin (d i))\n      ((i : {i : Fin n // i ∈ J}) → Fin (d i)) ℂ,\n    (∀ a b, a ≠ b → LiWangOverlap J E (ψ a) (ψ b) = 0) →\n    ∃ c : ℂ, ∀ u v, E u v = if u = v then c else 0\n\ndef LiWangOrthonormal {n k : ℕ} {d : Fin n → ℕ}\n    (ψ : Fin k → LiWangLabel d → ℂ) : Prop := by\n  classical\n  exact ∀ a b, (∑ x : LiWangLabel d, star (ψ a x) * ψ b x) = if a = b then 1 else 0\n\n/-- Li–Wang Conjecture 1(b). Each nonempty proper J is one side of its cut. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (_ : 2 ≤ n) (d : Fin n → ℕ) (_ : ∀ i, 2 ≤ d i),\n    IsLeast {k : ℕ | ∃ ψ : Fin k → LiWangLabel d → ℂ,\n      LiWangOrthonormal ψ ∧\n        ∀ J : Finset (Fin n), J.Nonempty → J ≠ Finset.univ → LiWangStable J ψ}\n      (1 + Finset.univ.sup fun i : Fin n => ∏ j ∈ Finset.univ.erase i, d j)\n",
+    "state": "preparing",
+    "target_digest": "e5ea03129ed250c280c93b7a51304622559371e53c6d01743e2d05e8ad40cb4b"
+  },
+  "target_id": "proposition"
+}
